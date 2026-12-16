@@ -493,10 +493,10 @@ resource "aws_db_instance" "main" {
   allocated_storage      = 20
   db_name                = "appdb"
   username               = "admin"
-  manage_master_user_password = true   # AWS يخزن الباسورد في Secrets Manager
+  manage_master_user_password = true   # store secrets in AWS Secret manager
   db_subnet_group_name   = aws_db_subnet_group.db.name
   vpc_security_group_ids = [aws_security_group.rds_sg.id]
-  multi_az               = true        # بدل ما تعمل 2 RDS منفصلين
+  multi_az               = true        # Extending DB to multi-AZ 
   publicly_accessible    = false
   skip_final_snapshot    = true
 }
