@@ -482,7 +482,7 @@ output "alb_dns_name" {
 
 resource "aws_db_subnet_group" "db" {
   name       = "db-subnet-group"
-  subnet_ids = [aws_subnet.private_subnet_3.id, aws_subnet.private_subnet_9.id] # الـ DB subnets بتاعتك
+  subnet_ids = [aws_subnet.private_subnet_3.id, aws_subnet.private_subnet_9.id] # BD instance in Private subnets "in different AZs"
 }
 
 resource "aws_db_instance" "main" {
