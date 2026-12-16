@@ -482,7 +482,7 @@ output "alb_dns_name" {
 
 resource "aws_db_subnet_group" "db" {
   name       = "db-subnet-group"
-  subnet_ids = [aws_subnet.private_subnet_3.id, aws_subnet.private_subnet_9.id] # الـ DB subnets بتاعتك
+  subnet_ids = [aws_subnet.private_subnet_3.id, aws_subnet.private_subnet_9.id] 
 }
 
 resource "aws_db_instance" "main" {
@@ -493,10 +493,10 @@ resource "aws_db_instance" "main" {
   allocated_storage      = 20
   db_name                = "appdb"
   username               = "admin"
-  manage_master_user_password = true   # AWS يخزن الباسورد في Secrets Manager
+  manage_master_user_password = true   # Storin secrets like password in [ AWS Secret Manager ]
   db_subnet_group_name   = aws_db_subnet_group.db.name
   vpc_security_group_ids = [aws_security_group.rds_sg.id]
-  multi_az               = true        # بدل git ما تعمل 2 RDS منفصلين
+  multi_az               = true        # Extending RDS DB to Multi-AZs
   publicly_accessible    = false
   skip_final_snapshot    = true
 }
